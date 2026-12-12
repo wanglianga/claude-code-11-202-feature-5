@@ -102,6 +102,11 @@ declare global {
       getTimings: () => Record<string, number>;
       controller: ReleaseControllerLike;
     };
+    __HANDOVER__?: {
+      getState: () => import('./app/handoverStore').HandoverState;
+      getEvents: () => TimingEvent[];
+      controller: unknown;
+    };
   }
 }
 

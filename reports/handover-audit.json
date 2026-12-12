@@ -1,0 +1,143 @@
+{
+  "source": "materials/handover-editions.json",
+  "floor": 2,
+  "editions": [
+    {
+      "id": "e1",
+      "batch": "开馆",
+      "issue": 1,
+      "map": "handover/ed/e1.json"
+    },
+    {
+      "id": "e2",
+      "batch": "封闭",
+      "issue": 2,
+      "map": "handover/ed/e2.json"
+    },
+    {
+      "id": "e3",
+      "batch": "移位",
+      "issue": 3,
+      "map": "handover/ed/e3.json"
+    },
+    {
+      "id": "e4",
+      "batch": "复展",
+      "issue": 4,
+      "map": "handover/ed/e4.json"
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "1-2",
+      "earlier": "开馆",
+      "later": "封闭",
+      "remove": 3,
+      "add": 4,
+      "shared": 4,
+      "places": {
+        "stop": 1,
+        "new": 0,
+        "restore": 0,
+        "rename": 1
+      }
+    },
+    {
+      "pair": "1-3",
+      "earlier": "开馆",
+      "later": "移位",
+      "remove": 6,
+      "add": 9,
+      "shared": 1,
+      "places": {
+        "stop": 2,
+        "new": 1,
+        "restore": 0,
+        "rename": 1
+      }
+    },
+    {
+      "pair": "1-4",
+      "earlier": "开馆",
+      "later": "复展",
+      "remove": 0,
+      "add": 0,
+      "shared": 6,
+      "places": {
+        "stop": 1,
+        "new": 0,
+        "restore": 0,
+        "rename": 1
+      }
+    },
+    {
+      "pair": "2-3",
+      "earlier": "封闭",
+      "later": "移位",
+      "remove": 5,
+      "add": 5,
+      "shared": 5,
+      "places": {
+        "stop": 1,
+        "new": 1,
+        "restore": 0,
+        "rename": 0
+      }
+    },
+    {
+      "pair": "2-4",
+      "earlier": "封闭",
+      "later": "复展",
+      "remove": 4,
+      "add": 3,
+      "shared": 4,
+      "places": {
+        "stop": 1,
+        "new": 0,
+        "restore": 1,
+        "rename": 1
+      }
+    },
+    {
+      "pair": "3-4",
+      "earlier": "移位",
+      "later": "复展",
+      "remove": 9,
+      "add": 6,
+      "shared": 1,
+      "places": {
+        "stop": 1,
+        "new": 0,
+        "restore": 1,
+        "rename": 1
+      }
+    }
+  ],
+  "bytes": {
+    "handover/shared.json": 4120,
+    "handover/ed/e1.json": 2355,
+    "handover/ed/e2.json": 2360,
+    "handover/ed/e3.json": 2395,
+    "handover/ed/e4.json": 2342,
+    "handover/manifest.json": 398,
+    "handover/pairs/1-2.json": 858,
+    "handover/pairs/1-3.json": 1210,
+    "handover/pairs/1-4.json": 624,
+    "handover/pairs/2-3.json": 1047,
+    "handover/pairs/2-4.json": 911,
+    "handover/pairs/3-4.json": 1168
+  },
+  "totalBytes": 19788,
+  "fifthBatch": {
+    "newEditionFiles": 1,
+    "newEditionBytes": 2395,
+    "newPairFiles": 4,
+    "newPairBytesEach": 1210,
+    "newPairBytes": 4840,
+    "manifestRewriteBytes": 398,
+    "manifestGrowthBytes": 80,
+    "totalFiles": 6,
+    "totalBytes": 7315
+  },
+  "leaks": []
+}

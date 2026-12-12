@@ -1,0 +1,1 @@
+{"schema":"venue-handover/1","floor":2,"shared":"handover/shared.json","editions":[{"id":"e1","batch":"开馆","issue":1,"map":"handover/ed/e1.json"},{"id":"e2","batch":"封闭","issue":2,"map":"handover/ed/e2.json"},{"id":"e3","batch":"移位","issue":3,"map":"handover/ed/e3.json"},{"id":"e4","batch":"复展","issue":4,"map":"handover/ed/e4.json"}],"order":["开馆","封闭","移位","复展"]}

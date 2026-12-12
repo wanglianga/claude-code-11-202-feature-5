@@ -6,8 +6,10 @@ release-closed/
 __pycache__/
 *.pyc
 verify/shots/
+verify/handover-shots/
 verify/report.json
 verify/report.md
+verify/handover-report.md
 .DS_Store
 # Generated/runtime files excluded from GSB delivery
 **/target/

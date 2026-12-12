@@ -1,5 +1,6 @@
-# 两阶段构建：Node 构建 React/Vite 产物（构建期用 Python 标准库生成公开数据），
+# 两阶段构建：Node 构建 React/Vite 产物（构建期用 Python 标准库生成公开数据 + 换图交接数据），
 # 运行阶段只保留 Python 静态/发布 API 服务器与 dist、materials、scripts。
+# 构建后 dist/ 含三个入口：index.html（公众看图页）、publisher.html（发布端）、handover.html（换图交接页）。
 FROM node:22-bookworm-slim AS build
 
 # build_data.py 仅依赖 Python 3 标准库。

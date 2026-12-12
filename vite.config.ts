@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 
-// 双入口：/index.html 公众看图页，/publisher.html 值班发布端。
+// 三入口：/index.html 公众看图页，/publisher.html 值班发布端，/handover.html 换图交接页。
 // base './' 让产物可在任意静态目录 / 两个批次目录切换时以相对路径加载。
 export default defineConfig({
   base: './',
@@ -15,6 +15,7 @@ export default defineConfig({
       input: {
         viewer: resolve(process.cwd(), 'index.html'),
         publisher: resolve(process.cwd(), 'publisher.html'),
+        handover: resolve(process.cwd(), 'handover.html'),
       },
     },
   },

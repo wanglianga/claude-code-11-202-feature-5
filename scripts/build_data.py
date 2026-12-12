@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from release_lib import build_release_tree, dumps  # noqa: E402
+from handover_lib import build_handover  # noqa: E402
 
 DATA_DIR = ROOT / "public" / "data"
 REPORTS_DIR = ROOT / "reports"
@@ -27,14 +28,19 @@ REPORTS_DIR = ROOT / "reports"
 FORBIDDEN_TOKENS = [
     "馆内值班", "馆内交接点", "馆内交班门", "馆内测绘参考",
     "staff-passage", "staff-mark", "aa1b69", '"internal"',
+    "馆内", "值班",
 ]
 
 
 def main() -> int:
     materials = ROOT / "materials"
     tree = build_release_tree(materials)
-    files = tree["files"]
+    files = dict(tree["files"])
     pointers = tree["pointers"]
+
+    # 换图交接数据（四份获准公众图按签发顺序的交接页），同样只含审定公开内容。
+    handover = build_handover(materials)
+    files.update(handover["files"])
 
     # 清理旧生成文件，避免残留。
     if DATA_DIR.exists():
@@ -64,6 +70,9 @@ def main() -> int:
     audit_path = REPORTS_DIR / "build-audit.json"
     audit_path.write_text(json.dumps(tree["audit"], ensure_ascii=False, indent=2),
                           encoding="utf-8")
+    handover_audit_path = REPORTS_DIR / "handover-audit.json"
+    handover_audit_path.write_text(json.dumps(handover["audit"], ensure_ascii=False, indent=2),
+                                   encoding="utf-8")
 
     # 发布目录自检：任何敏感标记都不得出现在生成的数据文件里。
     leaked = []
@@ -85,7 +94,10 @@ def main() -> int:
           f"(上限 18 KiB = {18 * 1024} B)")
     print(f"[build_data] 二楼紧急新增 notice+2.closed = {emergency} B "
           f"(上限 12 KiB = {12 * 1024} B)")
-    print(f"[build_data] 审计台账: {audit_path.relative_to(ROOT)}")
+    print(f"[build_data] 换图交接数据：{len(handover['files'])} 个文件，"
+          f"合计 {handover['audit']['totalBytes']} B（全会话上限 34 KiB = {34 * 1024} B）")
+    print(f"[build_data] 审计台账: {audit_path.relative_to(ROOT)}、"
+          f"{handover_audit_path.relative_to(ROOT)}")
     return 0
 
 

@@ -277,3 +277,125 @@ table.effective-table, table.audit-table { width: 100%; border-collapse: collaps
   .stage-dual { grid-template-columns: 1fr; }
   .map-panel { box-shadow: none; border: 0; }
 }
+
+/* ======================================================================== */
+/* 换图交接页：两份获准公众图同屏对照 + 交接清单 + 高亮定位                  */
+/* ======================================================================== */
+.badge-danger { background: #fbeae9; color: var(--danger); border-color: #ecc4c1; }
+
+.handover { max-width: 1240px; margin: 0 auto; padding: 14px 18px 40px; }
+.ho-boot { max-width: 520px; margin: 18vh auto; text-align: center; padding: 0 20px; }
+.ho-boot h1 { font-size: 1.6rem; margin: 18px 0 6px; }
+.ho-boot p { color: var(--ink-soft); }
+.go-to-link { display: inline-flex; margin-top: 10px; }
+
+.ho-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap; padding: 10px 0 14px; border-bottom: 2px solid var(--line);
+}
+.ho-error { margin: 12px 0; padding: 10px 12px; border-radius: 10px; background: #fbeae9; border: 1px solid #ecc4c1; color: var(--danger); }
+
+/* 批次选择 */
+.ho-picker {
+  display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.ho-pick { display: flex; flex-direction: column; gap: 4px; font-size: .84rem; color: var(--ink-soft); }
+.ho-pick select {
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: #fff; min-width: 150px;
+}
+.ho-arrow { font-size: 1.2rem; color: var(--ink-soft); padding-bottom: 8px; }
+.ho-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.ho-preset {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px;
+  font-size: .82rem; cursor: pointer;
+}
+.ho-preset.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* 准备中提示 */
+.ho-preparing {
+  display: flex; align-items: flex-start; gap: 12px; margin: 14px 0;
+  padding: 12px 14px; border-radius: 12px; background: var(--warn-bg);
+  border: 1px solid var(--warn-line); color: #7a4a06;
+}
+.ho-preparing b { display: block; margin-bottom: 2px; }
+.ho-preparing p { margin: 0; font-size: .86rem; }
+
+/* 双图同屏 */
+.ho-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.ho-figure { margin: 0; background: #fff; border: 1px solid #9caaa2; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.ho-figure figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 9px 12px; background: #f2f6f3; border-bottom: 1px solid var(--line);
+}
+.ho-fig-cap { display: flex; align-items: baseline; gap: 8px; }
+.ho-fig-cap b { font-size: .95rem; }
+.ho-fig-batch {
+  font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: #e3f2ea; color: var(--green-dark);
+}
+.ho-figure-later .ho-fig-batch { background: #eef3fb; color: #234d86; }
+.handover-svg { display: block; width: 100%; height: auto; background: #fbfcf9; }
+
+.ho-fig-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  min-height: 200px; color: var(--ink-soft); font-size: .88rem;
+}
+.ho-fig-placeholder p { margin: 0; }
+
+/* 选中条目时的一侧状态 */
+.ho-side-status {
+  font-size: .78rem; display: flex; flex-direction: column; gap: 1px; max-width: 230px;
+  padding: 4px 9px; border-radius: 8px; border: 1px dashed var(--line); background: #fff;
+}
+.ho-side-status b { font-size: .74rem; }
+.ho-side-status.is-absent { border-color: #e3b574; background: #fdf6ea; color: #7a4a06; }
+.ho-side-status.is-present { border-color: #bfe0cf; background: #eef8f2; color: var(--green-dark); }
+
+/* 交接清单 */
+.ho-checklist-wrap { margin: 6px 0 20px; }
+.ho-checklist {
+  background: #fff; border: 1px solid #9caaa2; border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
+}
+.ho-cl-head { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+.ho-cl-head h2 { font-size: 1.1rem; margin: 0 0 4px; }
+.ho-cl-pair { margin: 0; font-size: .88rem; color: var(--ink-soft); }
+.ho-cl-sum { display: block; margin-top: 4px; font-size: .8rem; color: #6b7a72; }
+
+.ho-cl-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ho-cl-sub { font-size: .92rem; margin: 0 0 8px; color: var(--ink); }
+.ho-cl-group { margin-bottom: 12px; }
+.ho-cl-group h3 { font-size: .84rem; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; color: var(--ink-soft); }
+.ho-cl-count { font-size: .74rem; background: #eef1ee; border-radius: 999px; padding: 1px 8px; }
+.ho-cl-hint { font-style: normal; font-size: .72rem; color: #8a978f; }
+.ho-cl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.ho-cl-item {
+  width: 100%; text-align: left; display: flex; align-items: center; gap: 9px;
+  border: 1px solid var(--line); background: #fbfcf9; border-radius: 9px; padding: 7px 10px;
+  cursor: pointer; font-size: .84rem; transition: border-color .12s, background .12s;
+}
+.ho-cl-item:hover { border-color: #9fb3a6; background: #f6f9f6; }
+.ho-cl-item.is-selected { border-color: var(--ink); background: #eef3fb; box-shadow: inset 3px 0 0 var(--ink); }
+.ho-tag {
+  flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; font-size: .76rem; font-weight: 700; color: #fff;
+}
+.ho-tag-seg-remove { background: #b3261e; }
+.ho-tag-seg-add { background: var(--green-dark); }
+.ho-tag-place-stop { background: #8a5a12; }
+.ho-tag-place-new { background: #234d86; }
+.ho-tag-place-restore { background: #177a58; }
+.ho-tag-place-rename { background: #6b3fa0; }
+.ho-cl-label { line-height: 1.35; }
+.ho-cl-empty { font-size: .84rem; color: #6b7a72; margin: 4px 0 10px; }
+.ho-cl-foot { margin: 12px 0 0; font-size: .8rem; color: #6b7a72; }
+.ho-checklist-preparing {
+  display: flex; align-items: center; gap: 12px; padding: 18px;
+  border: 1px dashed var(--line); border-radius: 12px; background: #fafcf9; color: var(--ink-soft);
+}
+.ho-checklist-preparing p { margin: 0; font-size: .86rem; }
+
+@media (max-width: 900px) {
+  .ho-stage, .ho-cl-body { grid-template-columns: 1fr; }
+  .ho-presets { margin-left: 0; }
+}

@@ -1,0 +1,487 @@
+{
+  "startedAt": "2026-12-12T12:10:22.052Z",
+  "viewport": {
+    "width": 1000,
+    "height": 740
+  },
+  "budgets": {
+    "totalBytes": 34816,
+    "usableMs": 250,
+    "locateMs": 250
+  },
+  "checks": [
+    {
+      "name": "dist 零泄露（馆内工作标注/内部图例/未批准内容/字段）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 首次对照两侧批次为开馆/封闭（签发#1/#2）",
+      "ok": true,
+      "detail": "{\"e\":[\"开馆\",1],\"l\":[\"封闭\",2]}"
+    },
+    {
+      "name": "A 开馆→封闭 撤 3 段 / 加 4 段 / 停 1 展位 / 更 1 地点",
+      "ok": true,
+      "detail": "{\"segments-remove\":3,\"segments-add\":4,\"places-stop\":1,\"places-rename\":1}"
+    },
+    {
+      "name": "A 两侧真实图面：开馆=main/backup+东口，封闭=detour+改走东口",
+      "ok": true,
+      "detail": "{\"ee\":[\"西口\",\"东口\",\"东侧无阶出口\"],\"le\":[\"西口\",\"改走东口\",\"东侧无阶出口\"]}"
+    },
+    {
+      "name": "A 撤下的展位 2-5 在较早图存在、较晚图不存在",
+      "ok": true,
+      "detail": "earlierHas=true laterHas=false"
+    },
+    {
+      "name": "A 封闭→移位 有撤有加（普通/无阶分别核对，含反向撤旧添新）",
+      "ok": true,
+      "detail": "{\"segments-remove\":5,\"segments-add\":5,\"places-stop\":1,\"places-new\":1}"
+    },
+    {
+      "name": "A 点“撤旧”段：在较早图高亮真实有向路段，另一侧给出对应状态",
+      "ok": true,
+      "detail": "{\"earlier\":{\"present\":true,\"text\":\"较早图较早批次实画该有向路段\"},\"later\":{\"present\":false,\"text\":\"较晚图较晚批次不再绘制该有向路段\"}}"
+    },
+    {
+      "name": "A 封闭→复展 出现“恢复公布”的展位 2-5",
+      "ok": true,
+      "detail": "[{\"id\":\"place-restore-0\",\"kind\":\"place-restore\",\"label\":\"复2-5 展厅 05\"}]"
+    },
+    {
+      "name": "A 恢复展位：只在较晚（复展）图高亮，较早（封闭）图明确“未公布”",
+      "ok": true,
+      "detail": "{\"earlier\":{\"present\":false,\"text\":\"较早图所选较早批次未公布该编号\"},\"later\":{\"present\":true,\"text\":\"较晚图较晚批次恢复公布「展厅 05」（此前曾获准公布）\"}}"
+    },
+    {
+      "name": "A 开馆→复展 净变化：路段无撤无加（走向与取点一致）",
+      "ok": true,
+      "detail": "{\"places-stop\":1,\"places-rename\":1}"
+    },
+    {
+      "name": "A 开馆→复展 地点净变化：更名 2-7、停止公布 2-8",
+      "ok": true,
+      "detail": "[\"place-stop-0\",\"place-rename-0\"]"
+    },
+    {
+      "name": "A 回看 开馆→封闭 仍正确（复用缓存不重下载）",
+      "ok": true,
+      "detail": "{\"segments-remove\":3,\"segments-add\":4,\"places-stop\":1,\"places-rename\":1}"
+    },
+    {
+      "name": "A 全会话实收图纸/图例/交接数据 17410 B ≤ 34816 B (34 KiB)",
+      "ok": true,
+      "detail": "17410 B"
+    },
+    {
+      "name": "A 画面与数据零泄露（馆内标注/内部图例/未批准内容）",
+      "ok": true,
+      "detail": "dom= net="
+    },
+    {
+      "name": "A 页面无 JS 运行错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 一侧资料未到齐：显示准备中且无交接清单",
+      "ok": true,
+      "detail": "checklist=hidden"
+    },
+    {
+      "name": "B 切到 封闭→移位 期间仍准备中、无残留清单",
+      "ok": true,
+      "detail": "phase=preparing"
+    },
+    {
+      "name": "B 紧接切到 开馆→复展：准备中或已就绪但清单必与当前对照一致",
+      "ok": true,
+      "detail": "phase=ready pair=e1-e4 cl=e1-e4"
+    },
+    {
+      "name": "B 就绪后两份实图为开馆/复展，清单对应 e1→e4",
+      "ok": true,
+      "detail": "{\"e\":\"开馆\",\"l\":\"复展\"}"
+    },
+    {
+      "name": "B 点开变更项：在对应侧高亮并给出另一侧状态",
+      "ok": true,
+      "detail": "{\"earlier\":{\"present\":true,\"text\":\"较早图较早批次名称「展厅 07」\"},\"later\":{\"present\":true,\"text\":\"较晚图较晚批次更名「展厅问讯处」\"}}"
+    },
+    {
+      "name": "B 全会话实收数据 14139 B ≤ 34816 B (34 KiB)",
+      "ok": true,
+      "detail": "14139 B"
+    },
+    {
+      "name": "B 画面零泄露（馆内标注/内部图例/未批准内容）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 页面无 JS 运行错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C1x 最后资料到齐→两份实图+交接清单可用 3.9 ms ≤ 250 ms",
+      "ok": true,
+      "detail": "3.9000000059604645"
+    },
+    {
+      "name": "C1x 点击清单→定位完成 0.9 ms ≤ 250 ms",
+      "ok": true,
+      "detail": "0.8999999910593033"
+    },
+    {
+      "name": "C1x 全会话实收数据 13344 B ≤ 34816 B (34 KiB)",
+      "ok": true,
+      "detail": "13344 B"
+    },
+    {
+      "name": "C1x 实际接收的清单响应在数量上有限且非重复空转",
+      "ok": true,
+      "detail": "[\"/data/handover/pairs/1-2.json\",\"/data/handover/pairs/2-4.json\"]"
+    },
+    {
+      "name": "C1x 页面无 JS 运行错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C4x 最后资料到齐→两份实图+交接清单可用 18.7 ms ≤ 250 ms",
+      "ok": true,
+      "detail": "18.700000002980232"
+    },
+    {
+      "name": "C4x 点击清单→定位完成 4.6 ms ≤ 250 ms",
+      "ok": true,
+      "detail": "4.5999999940395355"
+    },
+    {
+      "name": "C4x 全会话实收数据 13344 B ≤ 34816 B (34 KiB)",
+      "ok": true,
+      "detail": "13344 B"
+    },
+    {
+      "name": "C4x 实际接收的清单响应在数量上有限且非重复空转",
+      "ok": true,
+      "detail": "[\"/data/handover/pairs/1-2.json\",\"/data/handover/pairs/2-4.json\"]"
+    },
+    {
+      "name": "C4x 页面无 JS 运行错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两种速度实际看到的批次一致",
+      "ok": true,
+      "detail": "复展/复展"
+    },
+    {
+      "name": "两种速度实际看到的清单一致",
+      "ok": true,
+      "detail": "items=10/10"
+    },
+    {
+      "name": "两种速度实际看到的高亮一致",
+      "ok": true,
+      "detail": "[{\"kind\":\"segment\",\"side\":\"later\"}]"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "A",
+      "name": "普通速度 逐对核对（首次/撤旧添新/恢复/净变化/回看）",
+      "shots": [
+        "/workspace/202-feature-5/verify/handover-shots/a1-open-closed.png",
+        "/workspace/202-feature-5/verify/handover-shots/a2-closed-shift.png",
+        "/workspace/202-feature-5/verify/handover-shots/a2-seg-remove-highlight.png",
+        "/workspace/202-feature-5/verify/handover-shots/a3-closed-reexhibit.png",
+        "/workspace/202-feature-5/verify/handover-shots/a4-open-reexhibit-net.png"
+      ],
+      "passes": {
+        "revisit": true
+      },
+      "transitions": [
+        {
+          "label": "首次对照",
+          "pair": "e1-e2",
+          "resources": [
+            {
+              "path": "/data/handover/manifest.json",
+              "bytes": 398
+            },
+            {
+              "path": "/data/handover/shared.json",
+              "bytes": 4120
+            },
+            {
+              "path": "/data/handover/ed/e1.json",
+              "bytes": 2355
+            },
+            {
+              "path": "/data/handover/ed/e2.json",
+              "bytes": 2360
+            },
+            {
+              "path": "/data/handover/pairs/1-2.json",
+              "bytes": 858
+            }
+          ],
+          "bytes": 10091,
+          "pairReadyMs": 143.70000000298023,
+          "pairPaintedMs": 145,
+          "usableMs": 1.2999999970197678
+        },
+        {
+          "label": "跨批跳查",
+          "pair": "e2-e3",
+          "resources": [
+            {
+              "path": "/data/handover/ed/e3.json",
+              "bytes": 2395
+            },
+            {
+              "path": "/data/handover/pairs/2-3.json",
+              "bytes": 1047
+            }
+          ],
+          "bytes": 3442,
+          "pairReadyMs": 448.70000000298023,
+          "pairPaintedMs": 449.70000000298023,
+          "usableMs": 1
+        },
+        {
+          "label": "跨批跳查",
+          "pair": "e2-e4",
+          "resources": [
+            {
+              "path": "/data/handover/ed/e4.json",
+              "bytes": 2342
+            },
+            {
+              "path": "/data/handover/pairs/2-4.json",
+              "bytes": 911
+            }
+          ],
+          "bytes": 3253,
+          "pairReadyMs": 859.2000000029802,
+          "pairPaintedMs": 860.1000000089407,
+          "usableMs": 0.9000000059604645
+        },
+        {
+          "label": "净变化",
+          "pair": "e1-e4",
+          "resources": [
+            {
+              "path": "/data/handover/pairs/1-4.json",
+              "bytes": 624
+            }
+          ],
+          "bytes": 624,
+          "pairReadyMs": 1158,
+          "pairPaintedMs": 1158.800000011921,
+          "usableMs": 0.800000011920929
+        },
+        {
+          "label": "回看",
+          "pair": "e1-e2",
+          "resources": [],
+          "bytes": 0,
+          "pairReadyMs": 1310.800000011921,
+          "pairPaintedMs": 1311.7000000029802,
+          "usableMs": 0.8999999910593033
+        }
+      ],
+      "totalBytes": 17410,
+      "dataResources": [
+        {
+          "path": "/data/handover/manifest.json",
+          "bytes": 398,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/shared.json",
+          "bytes": 4120,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/ed/e1.json",
+          "bytes": 2355,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/ed/e2.json",
+          "bytes": 2360,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/pairs/1-2.json",
+          "bytes": 858,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/ed/e3.json",
+          "bytes": 2395,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/pairs/2-3.json",
+          "bytes": 1047,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/ed/e4.json",
+          "bytes": 2342,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/pairs/2-4.json",
+          "bytes": 911,
+          "status": 200
+        },
+        {
+          "path": "/data/handover/pairs/1-4.json",
+          "bytes": 624,
+          "status": 200
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "B",
+      "name": "快速切批 准备中/不残留",
+      "shots": [
+        "/workspace/202-feature-5/verify/handover-shots/b1-preparing.png",
+        "/workspace/202-feature-5/verify/handover-shots/b2-quickswitch.png",
+        "/workspace/202-feature-5/verify/handover-shots/b3-ready-open-reexhibit.png",
+        "/workspace/202-feature-5/verify/handover-shots/b4-item-highlight.png"
+      ],
+      "totalBytes": 14139,
+      "pass": true
+    },
+    {
+      "id": "C1x",
+      "name": "1× CPU 降速 时限",
+      "shots": [
+        "/workspace/202-feature-5/verify/handover-shots/c1-ready.png"
+      ],
+      "cpuRate": 1,
+      "usableMs": 3.9000000059604645,
+      "timings": {
+        "arrived": 1139,
+        "painted": 1142.9000000059605,
+        "tSelect": 176.5
+      },
+      "locateMs": 0.8999999910593033,
+      "observed": {
+        "earlier": "封闭",
+        "later": "复展",
+        "checklist": {
+          "earlier": "e2",
+          "later": "e4",
+          "items": [
+            "seg-remove-0",
+            "seg-remove-1",
+            "seg-remove-2",
+            "seg-remove-3",
+            "seg-add-0",
+            "seg-add-1",
+            "seg-add-2",
+            "place-stop-0",
+            "place-restore-0",
+            "place-rename-0"
+          ]
+        },
+        "highlight": {
+          "highlights": [
+            {
+              "kind": "segment",
+              "side": "later"
+            }
+          ],
+          "statuses": {
+            "earlier": {
+              "present": false,
+              "text": "较早图较早批次无该有向路段"
+            },
+            "later": {
+              "present": true,
+              "text": "较晚图较晚批次新增该有向路段"
+            }
+          }
+        }
+      },
+      "totalBytes": 13344,
+      "pairResponses": [
+        "/data/handover/pairs/1-2.json",
+        "/data/handover/pairs/2-4.json"
+      ],
+      "pass": true
+    },
+    {
+      "id": "C4x",
+      "name": "4× CPU 降速 时限",
+      "shots": [
+        "/workspace/202-feature-5/verify/handover-shots/c1-ready.png"
+      ],
+      "cpuRate": 4,
+      "usableMs": 18.700000002980232,
+      "timings": {
+        "arrived": 1415.7999999970198,
+        "painted": 1434.5,
+        "tSelect": 448.5
+      },
+      "locateMs": 4.5999999940395355,
+      "observed": {
+        "earlier": "封闭",
+        "later": "复展",
+        "checklist": {
+          "earlier": "e2",
+          "later": "e4",
+          "items": [
+            "seg-remove-0",
+            "seg-remove-1",
+            "seg-remove-2",
+            "seg-remove-3",
+            "seg-add-0",
+            "seg-add-1",
+            "seg-add-2",
+            "place-stop-0",
+            "place-restore-0",
+            "place-rename-0"
+          ]
+        },
+        "highlight": {
+          "highlights": [
+            {
+              "kind": "segment",
+              "side": "later"
+            }
+          ],
+          "statuses": {
+            "earlier": {
+              "present": false,
+              "text": "较早图较早批次无该有向路段"
+            },
+            "later": {
+              "present": true,
+              "text": "较晚图较晚批次新增该有向路段"
+            }
+          }
+        }
+      },
+      "totalBytes": 13344,
+      "pairResponses": [
+        "/data/handover/pairs/1-2.json",
+        "/data/handover/pairs/2-4.json"
+      ],
+      "pass": true
+    }
+  ],
+  "finishedAt": "2026-12-12T12:10:28.647Z",
+  "allPassed": true
+}

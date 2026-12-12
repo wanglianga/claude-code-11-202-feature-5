@@ -15,7 +15,8 @@
     "server": "python3 server.py",
     "typecheck": "tsc --noEmit",
     "verify": "node verify/run-acceptance.cjs",
-    "verify:publisher": "node verify/run-publisher-flow.cjs"
+    "verify:publisher": "node verify/run-publisher-flow.cjs",
+    "verify:handover": "node verify/run-handover.cjs"
   },
   "dependencies": {
     "react": "19.1.0",

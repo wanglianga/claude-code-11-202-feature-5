@@ -302,6 +302,7 @@ function PublisherApp() {
         <div className="pub-user">
           <span>值班员 <b>{ACCOUNT}</b>（{session.mode === 'server' ? '服务器发布 API' : '纯静态演示'}）</span>
           <a className="pub-link btn" href="./index.html" target="_blank" rel="noreferrer">打开公众看图页 ↗</a>
+          <a className="pub-link btn" href="./handover.html" target="_blank" rel="noreferrer" data-nav="handover">换图交接页 ↗</a>
           <button className="btn btn-ghost" type="button" onClick={() => { sessionStorage.removeItem(SESSION_KEY); setSession(null); }}>退出</button>
         </div>
       </header>

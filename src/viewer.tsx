@@ -129,6 +129,9 @@ function ViewerApp() {
           本页为静态发布件：所有路线、出口、地点与图例均来自经审定的公开发布批次；制图交接中的内部工作标注与未获批准的图例不会出现在本页与发布数据中。
           点击「检查最新指引」仅拉取最新发布指针与通告，不刷新整个页面。
         </p>
+        <p className="footer-nav">
+          <a className="pub-link" href="./handover.html" data-nav="handover">二楼换图交接页 →</a>
+        </p>
         <p className="footer-meta" data-app-meta>
           venue-evacuation-publication · 公众看图页 · 数据坐标 640×300 · 观察窗 0–6
         </p>
